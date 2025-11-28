@@ -1,0 +1,219 @@
+<!--
+AI500! — Demo single-file website for AI_Samarqand_bot
+Instructions:
+1) Save this file as ai500_demo.html and open locally to preview.
+2) Replace placeholder images, links, and the TELEGRAM_BOT_USERNAME with your actual values.
+3) Host the file on GitHub Pages / Netlify / Vercel for a live demo URL.
+4) Keep your Telegram bot running separately (polling or webhook). For production use Webhook (example snippet included below).
+
+This single file contains:
+ - A landing page with sections requested by the competition
+ - Integration guidance and a copy/paste webhook example for aiohttp
+ - Roadmap, team, tech stack and implementation plan
+-->
+
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI_Samarqand — AI500 Demo</title>
+  <style>
+    :root{--accent:#0f62fe;--muted:#6b7280;font-family:Inter,system-ui,Segoe UI,Arial;}
+    body{margin:0;background:#f7f8fb;color:#111;font-family:var(--font,Segoe UI,Roboto,Arial);line-height:1.5}
+    header{background:linear-gradient(90deg,#fff 0%,rgba(15,98,254,0.04) 100%);border-bottom:1px solid #e6e9ef;padding:28px}
+    .container{max-width:980px;margin:24px auto;padding:0 20px}
+    .brand{display:flex;gap:16px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#fff;box-shadow:0 6px 18px rgba(16,24,40,0.06);display:inline-block}
+    h1{font-size:24px;margin:0}
+    p.lead{color:var(--muted);margin:8px 0 0}
+    nav{margin-top:14px}
+    nav a{margin-right:12px;color:var(--accent);text-decoration:none;font-weight:600}
+    section{background:#fff;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 6px 20px rgba(13,20,30,0.03)}
+    .grid{display:grid;gap:12px}
+    .two{grid-template-columns:1fr 380px}
+    .card{padding:12px;border-radius:10px;background:#fff}
+    ul{margin:8px 0 0;padding-left:18px}
+    pre{background:#0b1220;color:#e6eef6;padding:12px;border-radius:8px;overflow:auto}
+    code{font-family:Menlo,Monaco,monospace;font-size:13px}
+    .cta{display:inline-block;background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none}
+    footer{padding:22px 0;color:var(--muted);text-align:center}
+    .meta{font-size:13px;color:var(--muted)}
+    .pill{display:inline-block;border-radius:999px;padding:6px 10px;font-weight:600;background:#eef4ff;color:#073ea6;margin:6px 6px 6px 0}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="brand">
+      <img src="/assets/logo.png" alt="AI_Samarqand logo" class="logo" id="logoImg">
+      <div>
+        <h1>AI_Samarqand — Demo</h1>
+        <p class="lead">AI yordamida Samarqand uchun interaktiv gid — demo sahifa (AI500 1-bosqich)</p>
+        <nav>
+          <a href="#problem">Muammo → Yechim</a>
+          <a href="#team">Jamoa</a>
+          <a href="#why">Nega biz</a>
+          <a href="#roadmap">Yo'l xaritasi</a>
+          <a href="#impl">Implementatsiya</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 1. Muammo -> Yechim -->
+  <section id="problem">
+    <h2>1. Muammo → Yechim</h2>
+    <div class="grid two">
+      <div>
+        <h3>Muammo</h3>
+        <ul>
+          <li>Sayyohlar va mahalliy aholiga samarali, kontekstga mos, tezkor gid va xizmatlar yo'q.</li>
+          <li>Mahalliy bizneslar (kafe, do'kon, ekskursiya operatorlari) onlayn ko'rinmaydi va mijoz topishda qiynaladi.</li>
+          <li>Ko'plab axborot rus/ingliz/uzbek tillarida chalkash taqdim etilgan yoki yangilanmagan.</li>
+        </ul>
+        <h3>Yechim</h3>
+        <p>AI_Samarqand — Telegram bot + demo veb-sahifa orqali interaktiv, lokalizatsiyalangan, AI asosida ishlovchi gid. Bot foydalanuvchi so'roviga mos marshrut, ovqat tavsiyalari, tarixiy ma'lumot va rasm/ovozdan identifikatsiya qilish kabi imkoniyatlarni beradi.</p>
+      </div>
+      <div>
+        <div class="card">
+          <strong>Demo imkoniyatlari (tezkor):</strong>
+          <ul>
+            <li>Telegram bot bilan biriktirilgan sahifa</li>
+            <li>Rasmni tanish — foto yuborib ob'ektni aniqlash (vision API)</li>
+            <li>Ob-havo ma'lumotlari (OpenWeather)</li>
+            <li>Sevimli joylar va broadcast admin panel</li>
+          </ul>
+          <p class="meta">Boshlang'ich kodni siz berdingiz; sahifa demo-shaklda integratsiya ko'rsatadi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Jamoa -->
+  <section id="team">
+    <h2>2. Jamoa</h2>
+    <p>Jamoa rollari va ko'nikmalar:</p>
+    <ul>
+      <li><strong>Project Lead / PM:</strong> loyiha rejalashtirish, muloqot</li>
+      <li><strong>Backend Developer:</strong> Python (aiogram, aiohttp), DB (SQLite → Postgres), webhook konfiguratsiyasi</li>
+      <li><strong>Frontend Developer / UI:</strong> HTML/CSS/JS, single-page demo</li>
+      <li><strong>ML / AI Engineer:</strong> OpenAI/Multimodal API integratsiyasi, Vision/Audio STT/TTS</li>
+      <li><strong>DevOps / Infra:</strong> Docker, CI/CD (GitHub Actions), deploy: Render / Railway / Vercel / DigitalOcean</li>
+    </ul>
+    <h3>Texnologiyalar staki (taklif):</h3>
+    <p class="pill">Python (aiogram)</p>
+    <p class="pill">aiohttp / FastAPI</p>
+    <p class="pill">SQLite → Postgres</p>
+    <p class="pill">OpenAI API / OpenWeather</p>
+    <p class="pill">HTML/CSS/Vanilla JS</p>
+    <p class="pill">Docker</p>
+    <p style="margin-top:10px">Havolalar: <br> • GitHub repository (joylashtiring) <br> • Demo hosting (GitHub Pages / Netlify / Vercel)</p>
+  </section>
+
+  <!-- 3. Nega biz -->
+  <section id="why">
+    <h2>3. Nima uchun jamoamiz bu muammoni hal qila oladi</h2>
+    <ul>
+      <li>Bot kodining asosiy qismi allaqachon tayyor (aiogram, STT/TTS placeholders, DB modeli) — bu bizga tez prototip va MVP yaratish imkonini beradi.</li>
+      <li>Mahalliy mintaqa bilimlari: Samarqand kontentini mahalliy tillarda taqdim etish (uz/ru/en).
+      </li>
+      <li>AI integratsiya: rasm va ovoz tahlili uchun OpenAI/Google Vision va STT/TTS dan foydalanish orqali funksionallikni kengaytirish mumkin.</li>
+    </ul>
+  </section>
+
+  <!-- 4. Yo'l xaritasi -->
+  <section id="roadmap">
+    <h2>4. Yo'l xaritasi: Idea / Prototype / MVP / Launched</h2>
+    <ol>
+      <li><strong>Idea (hozir):</strong> konsept, bot kodi mavjud, demo sahifa kerak.</li>
+      <li><strong>Prototype (2-7 kun):</strong> single-file veb demo, botning asosiy komandalarini to'liq ishlatish (polling dev serverda), rasm/ob-havo demo integratsiyasi.</li>
+      <li><strong>MVP (2-4 haftalar):</strong> webhook orqali botni production-ga o'tkazish, Postgres, autentifikatsiya admin paneli, analytics (usage metrics), TTS/STT yaxshi integratsiyasi.
+      </li>
+      <li><strong>Launched (1-2 oy):</strong> marketing, mahalliy biznes bilan hamkorlik, reklama, mahalliy tillar va kontentni kengaytirish.
+    </ol>
+  </section>
+
+  <!-- 5. Implementatsiya -->
+  <section id="impl">
+    <h2>5. Yechimni qanday amalga oshirishni rejalashtiryapsiz</h2>
+    <h3>Bosqichlar (qadamlar):</h3>
+    <ol>
+      <li><strong>Demo sahifa yaratish</strong> — shu HTML faylni to'ldiring, hostingga joylang.</li>
+      <li><strong>Botni dev-serverda ishga tushurish</strong> — hozirgi polling kodi lokal yoki VPSda ishlaydi.</li>
+      <li><strong>Vision & STT integratsiyasi</strong> — OpenAI/Google Vision, Whisper yoki OpenAI.whisper/stt endpointni ulang.</li>
+      <li><strong>Webhook & Deploy</strong> — botni webhook bilan deploy qiling (SSL talab qilinadi). Qo'llab-quvvatlash uchun Docker Compose yoki Dockerfile tayyorlang.</li>
+      <li><strong>Monitoring & Backup</strong> — logging, Sentry, DB backup.</li>
+    </ol>
+
+    <h3>AI vositalari va xizmatlar:</h3>
+    <ul>
+      <li>OpenAI (text + image understanding + speech)</li>
+      <li>OpenWeather (ob-havo)</li>
+      <li>Google Vision (ixtiyoriy)</li>
+      <li>TTS: ElevenLabs / gTTS / OpenAI TTS</li>
+    </ul>
+
+    <h3>Texnik tafsilotlar — Webhook uchun qisqacha misol (aiohttp):</h3>
+    <p class="meta">**Eslatma:** Telegram webhook uchun HTTPS kerak. Quyidagi misolni `app_webhook.py` ga joylab Docker / Render ga joylashtiring.</p>
+    <pre><code># app_webhook.py (o'rtacha misol)
+from aiohttp import web
+from aiogram import Bot, Dispatcher
+import os
+
+BOT_TOKEN = os.getenv('TELEGRAM_API_TOKEN')
+bot = Bot(token=BOT_TOKEN)
+dp = Dispatcher(bot)
+
+async def handle(request):
+    data = await request.json()
+    update = types.Update.to_object(data)
+    await dp.process_update(update)
+    return web.Response(text='ok')
+
+app = web.Application()
+app.router.add_post(f'/webhook/{BOT_TOKEN}', handle)
+
+if __name__ == '__main__':
+    web.run_app(app, host='0.0.0.0', port=int(os.getenv('PORT', 8080)))
+</code></pre>
+
+    <h3>Webhookni o'rnatish (Telegramga):</h3>
+    <pre><code># misol terminalda
+curl -F "url=https://YOUR_HOST/webhook/$TELEGRAM_TOKEN" https://api.telegram.org/bot$TELEGRAM_TOKEN/setWebhook
+</code></pre>
+
+    <h3>Qo'shimcha konfiguratsiya:</h3>
+    <ul>
+      <li>ENV fayl: TELEGRAM_API_TOKEN, OPENAI_API_KEY, OPENWEATHER_KEY, DATABASE_URL</li>
+      <li>Dockerfile: Python base, requirements.txt (aiogram, aiohttp, sqlalchemy, aiohttp-client)</li>
+      <li>CI: GitHub Actions — pushda tests va deploy</li>
+    </ul>
+
+  </section>
+
+  <section>
+    <h2>Demo sahifa interaktiv qismi</h2>
+    <p>Bu yerda sahifa demo linki yoki Telegram bot deep-link ko'rsatishingiz mumkin:</p>
+    <p><a class="cta" href="https://t.me/YOUR_BOT_USERNAME" target="_blank">Telegram botni ochish</a></p>
+    <p class="meta">Agar bot polling bilan ishlayotgan bo'lsa ham, sahifadagi link foydalanuvchini botga yo'naltiradi.</p>
+  </section>
+
+  <section>
+    <h2>Kontakt va keyingi qadamlar</h2>
+    <p>Kontakt: sizning_email@domain (o'zgartiring)</p>
+    <p>Keyingi qadamlar: sahifadagi matn va rasmni o'zgartiring, repo yarating, va MVP uchun webhook-deploy qiling.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="meta">AI_Samarqand — demo sahifa · AI500 (1-bosqich) · 26-30 noyabr</div>
+  </div>
+</footer>
+
+</body>
+</html>
